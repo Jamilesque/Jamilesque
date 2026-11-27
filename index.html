@@ -316,7 +316,7 @@ body.in-cart #bar{display:none!important}
   <ul class="offers" aria-label="Nos offres">
     <li><a href="#intense"><strong>Lot de 3 sprays d'intérieur &amp; textile</strong> au choix : 15 € <s>17,70 €</s><span class="go" aria-hidden="true">→</span></a></li>
     <li><a href="#desodorisants"><strong>Lot de 3 désodorisants 300 ml</strong> au choix : 12 € <s>13,50 €</s><span class="go" aria-hidden="true">→</span></a></li>
-    <li><a href="#brumes"><strong>Brumes parfumées</strong> : 6,30 € l'unité (Black Friday), le lot de 3 au choix à 18 €<span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="#brumes"><strong>Brumes Party Dream</strong> : 6,30 € l'unité (Black Friday), le lot de 3 Party Dream au choix à 18 € · Brume Pistachio : 11,50 €<span class="go" aria-hidden="true">→</span></a></li>
     <li><strong>Livraison</strong> à moitié prix dès 35 €, offerte dès 70 €</li>
   </ul>
   </div>
@@ -382,7 +382,7 @@ body.in-cart #bar{display:none!important}
   <section id="brumes" class="view" hidden aria-labelledby="t-brumes">
     <a class="back" href="#">← Toutes les catégories</a>
     <div class="rayon-head"><h2 id="t-brumes">Brumes parfumées</h2><span class="rule"></span><span class="count">Corps et cheveux</span></div>
-    <p class="lot-note"><strong>Le lot de 3 au choix à 18 €</strong> au lieu de 21 €. La remise s'applique toute seule dans le panier.</p>
+    <p class="lot-note"><strong>Le lot de 3 brumes Party Dream au choix à 18 €</strong> au lieu de 21 €. La remise s'applique toute seule dans le panier. La Brume Pistachio n'est pas incluse dans ce lot.</p>
     <div class="grid" data-cat="brume"></div>
   </section>
 
@@ -665,7 +665,7 @@ function render(){
   document.querySelectorAll('.relay-only').forEach(el => el.hidden = ship !== 'relay');
   $('lines').innerHTML = items.map(p => `<li><span>${cart[p.id]} × ${p.name}</span><span>${eur(p.price * cart[p.id])}</span></li>`).join('');
   $('lotRow').hidden = lotDisc === 0;
-  $('lotLab').textContent = [lots ? `Lot de 3 désodorisants × ${lots}` : '', lotsI ? `Lot de 3 sprays d'intérieur Collection Intense × ${lotsI}` : '', freeB ? `Lot de 3 brumes × ${freeB}` : ''].filter(Boolean).join(' · ');
+  $('lotLab').textContent = [lots ? `Lot de 3 désodorisants × ${lots}` : '', lotsI ? `Lot de 3 sprays d'intérieur Collection Intense × ${lotsI}` : '', freeB ? `Lot de 3 brumes Party Dream × ${freeB}` : ''].filter(Boolean).join(' · ');
   $('lotDisc').textContent = '− ' + eur(lotDisc);
   $('subtotal').textContent = eur(sub);
   $('shipCost').textContent = onlyAero ? 'Gratuite' : fee ? eur(fee) : 'Offerte';
@@ -699,7 +699,7 @@ function render(){
     items.map(p => `- ${cart[p.id]} × ${p.name} (${eur(p.price * cart[p.id])})`).join('\n') +
     (lots ? `\nRemise lot de 3 désodorisants × ${lots} : − ${eur(lotDiscA)}` : '') +
     (lotsI ? `\nRemise lot de 3 sprays d'intérieur Collection Intense × ${lotsI} : − ${eur(lotDiscI)}` : '') +
-    (freeB ? `\nRemise lot de 3 brumes × ${freeB} : − ${eur(lotDiscB)}` : '') +
+    (freeB ? `\nRemise lot de 3 brumes Party Dream × ${freeB} : − ${eur(lotDiscB)}` : '') +
     (aeroN ? `\nDésodorisants : remise en main propre (rendez-vous à convenir)` : '') +
     `\n${liv}\n` + (SUMUP_MODE ? `Total à payer : ${eur(total)}\nPaiement : merci de m'envoyer le lien de paiement sécurisé par carte bancaire.` : `Total payé en ligne : ${eur(total)}`) + `\n\n${who}` + ($('f-cgv') && $('f-cgv').checked ? '\nJ\'ai lu et j\'accepte les CGV de Jamilesque.' : '');
   document.getElementById('msg').value = msg;
@@ -839,7 +839,7 @@ if (PAYPAL_CLIENT_ID && !SUMUP_MODE) {
 
 /* Navigation par catégories */
 (function(){
-  const OFFERS = {brumes:'Lot de 3 : 18 €', intense:'Lot de 3 : 15 €', desodorisants:'Lot de 3 : 12 €'};
+  const OFFERS = {brumes:'Lot de 3 Party Dream : 18 €', intense:'Lot de 3 : 15 €', desodorisants:'Lot de 3 : 12 €'};
   const views = [...document.querySelectorAll('section.view')];
   const cats = views.filter(v => v.id !== 'panier' && v.id !== 'mentions');
   const box = document.getElementById('cats');
